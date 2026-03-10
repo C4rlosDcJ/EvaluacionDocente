@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -27,7 +28,7 @@ public class EvaluacionController {
     }
 
     @PostMapping
-    public ResponseEntity<EvaluacionDTO> createEvaluacion(@RequestBody EvaluacionDTO evaluacionDTO) {
+    public ResponseEntity<EvaluacionDTO> createEvaluacion(@Valid @RequestBody EvaluacionDTO evaluacionDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(evaluacionService.save(evaluacionDTO));
     }
 

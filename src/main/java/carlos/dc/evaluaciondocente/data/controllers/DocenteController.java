@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -28,12 +29,12 @@ public class DocenteController {
     }
 
     @PostMapping
-    public ResponseEntity<DocenteDTO> createDocente(@RequestBody DocenteDTO docenteDTO) {
+    public ResponseEntity<DocenteDTO> createDocente(@Valid @RequestBody DocenteDTO docenteDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(docenteService.save(docenteDTO));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<DocenteDTO> updateDocente(@RequestBody DocenteDTO docenteDTO, @PathVariable Long id) {
+    public ResponseEntity<DocenteDTO> updateDocente(@Valid @RequestBody DocenteDTO docenteDTO, @PathVariable Long id) {
         return ResponseEntity.ok(docenteService.update(docenteDTO, id));
     }
 
